@@ -1,0 +1,567 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Groupe 11 — ESGAE</title>
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.2/css/bootstrap.min.css" rel="stylesheet"/>
+  <style>
+    :root {
+      --noir: #0d0d0d;
+      --noir2: #141414;
+      --noir3: #1c1c1c;
+      --or: #c9a84c;
+      --or-clair: #e8c97a;
+      --blanc: #f0ece4;
+      --gris: #888;
+    }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+
+    body {
+      background-color: var(--noir);
+      color: var(--blanc);
+      font-family: Georgia, 'Times New Roman', serif;
+      overflow-x: hidden;
+    }
+
+    /* ── HERO ── */
+    .hero {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      padding: 2rem;
+      background: radial-gradient(ellipse at 50% 0%, #1f1a0e 0%, #0d0d0d 70%);
+      position: relative;
+    }
+
+    .hero::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background-image:
+        repeating-linear-gradient(0deg, transparent, transparent 60px, rgba(201,168,76,0.04) 60px, rgba(201,168,76,0.04) 61px),
+        repeating-linear-gradient(90deg, transparent, transparent 60px, rgba(201,168,76,0.04) 60px, rgba(201,168,76,0.04) 61px);
+      pointer-events: none;
+    }
+
+    .hero-label {
+      font-family: 'Courier New', monospace;
+      font-size: 0.7rem;
+      letter-spacing: 0.3em;
+      color: var(--or);
+      text-transform: uppercase;
+      margin-bottom: 2rem;
+      animation: fadeUp 0.8s ease 0.2s both;
+    }
+
+    .hero-school {
+      font-size: clamp(2rem, 6vw, 4rem);
+      font-weight: 900;
+      color: var(--blanc);
+      animation: fadeUp 0.8s ease 0.4s both;
+      line-height: 1.1;
+    }
+
+    .hero-school span {
+      color: var(--or);
+      display: block;
+    }
+
+    .hero-divider {
+      width: 60px;
+      height: 2px;
+      background: var(--or);
+      margin: 2rem auto;
+      animation: fadeUp 0.8s ease 0.6s both;
+    }
+
+    .hero-sub {
+      font-family: 'Courier New', monospace;
+      font-size: 0.85rem;
+      color: var(--gris);
+      letter-spacing: 0.05em;
+      animation: fadeUp 0.8s ease 0.8s both;
+      max-width: 500px;
+      line-height: 1.6;
+    }
+
+    .hero-badges {
+      margin-top: 2.5rem;
+      display: flex;
+      gap: 0.8rem;
+      flex-wrap: wrap;
+      justify-content: center;
+      animation: fadeUp 0.8s ease 1s both;
+    }
+
+    .badge-pill {
+      background: rgba(201,168,76,0.1);
+      border: 1px solid rgba(201,168,76,0.3);
+      color: var(--or-clair);
+      font-family: 'Courier New', monospace;
+      font-size: 0.65rem;
+      letter-spacing: 0.15em;
+      padding: 0.4rem 1rem;
+      border-radius: 2px;
+    }
+
+    /* ── SECTION MEMBRES ── */
+    .section-membres {
+      padding: 5rem 0;
+      background: var(--noir2);
+    }
+
+    .section-title {
+      text-align: center;
+      margin-bottom: 4rem;
+    }
+
+    .section-title .label {
+      font-family: 'Courier New', monospace;
+      font-size: 0.65rem;
+      letter-spacing: 0.35em;
+      color: var(--or);
+      display: block;
+      margin-bottom: 1rem;
+      text-transform: uppercase;
+    }
+
+    .section-title h2 {
+      font-size: clamp(2rem, 4vw, 3rem);
+      font-weight: 700;
+      color: var(--blanc);
+    }
+
+    /* ── CARTE MEMBRE ── */
+    .membre-card {
+      background: var(--noir3);
+      border: 1px solid rgba(201,168,76,0.15);
+      border-radius: 4px;
+      overflow: hidden;
+      margin-bottom: 3rem;
+      transition: border-color 0.4s, transform 0.4s;
+    }
+
+    .membre-card:hover {
+      border-color: rgba(201,168,76,0.5);
+      transform: translateY(-4px);
+    }
+
+    .card-header-strip {
+      background: linear-gradient(135deg, #c9a84c 0%, #8b6914 100%);
+      padding: 1.2rem 2rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .card-numero {
+      font-size: 3rem;
+      font-weight: 900;
+      color: rgba(0,0,0,0.2);
+      line-height: 1;
+    }
+
+    .card-role {
+      font-family: 'Courier New', monospace;
+      font-size: 0.6rem;
+      letter-spacing: 0.2em;
+      color: rgba(0,0,0,0.6);
+      text-align: right;
+      text-transform: uppercase;
+    }
+
+    .card-role strong {
+      display: block;
+      font-size: 0.55rem;
+      background: rgba(0,0,0,0.15);
+      padding: 0.2rem 0.5rem;
+      margin-top: 0.3rem;
+      color: rgba(0,0,0,0.8);
+    }
+
+    .card-body-custom {
+      padding: 2rem;
+    }
+
+    .membre-nom {
+      font-size: 1.4rem;
+      font-weight: 700;
+      color: var(--blanc);
+      margin-bottom: 0.3rem;
+    }
+
+    .membre-tag {
+      font-family: 'Courier New', monospace;
+      font-size: 0.6rem;
+      letter-spacing: 0.2em;
+      color: var(--or);
+      text-transform: uppercase;
+      margin-bottom: 1.5rem;
+    }
+
+    .info-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .info-item label {
+      display: block;
+      font-family: 'Courier New', monospace;
+      font-size: 0.55rem;
+      letter-spacing: 0.2em;
+      color: var(--gris);
+      margin-bottom: 0.2rem;
+      text-transform: uppercase;
+    }
+
+    .info-item p {
+      font-size: 0.88rem;
+      color: var(--blanc);
+    }
+
+    .info-item a {
+      color: var(--or-clair);
+      text-decoration: none;
+      font-size: 0.82rem;
+      word-break: break-all;
+    }
+
+    .info-item a:hover { text-decoration: underline; }
+
+    .divider-or {
+      border: none;
+      border-top: 1px solid rgba(201,168,76,0.2);
+      margin: 1.5rem 0;
+    }
+
+    .parcours-title {
+      font-family: 'Courier New', monospace;
+      font-size: 0.65rem;
+      letter-spacing: 0.25em;
+      color: var(--or);
+      text-transform: uppercase;
+      margin-bottom: 1rem;
+    }
+
+    .timeline {
+      position: relative;
+      padding-left: 1.5rem;
+    }
+
+    .timeline::before {
+      content: '';
+      position: absolute;
+      left: 0;
+      top: 4px;
+      bottom: 4px;
+      width: 1px;
+      background: linear-gradient(to bottom, var(--or), transparent);
+    }
+
+    .timeline-item {
+      position: relative;
+      margin-bottom: 1.1rem;
+    }
+
+    .timeline-item::before {
+      content: '';
+      position: absolute;
+      left: -1.5rem;
+      top: 6px;
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--or);
+    }
+
+    .timeline-level {
+      font-family: 'Courier New', monospace;
+      font-size: 0.55rem;
+      color: var(--or);
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+    }
+
+    .timeline-name {
+      font-size: 0.9rem;
+      color: var(--blanc);
+      margin-top: 0.1rem;
+    }
+
+    .timeline-year {
+      font-size: 0.75rem;
+      color: var(--gris);
+    }
+
+    /* ── FOOTER ── */
+    footer {
+      background: var(--noir);
+      border-top: 1px solid rgba(201,168,76,0.15);
+      padding: 3rem 0;
+      text-align: center;
+    }
+
+    footer .f-title {
+      font-size: 1.2rem;
+      color: var(--or);
+      margin-bottom: 0.5rem;
+    }
+
+    footer p {
+      font-family: 'Courier New', monospace;
+      font-size: 0.6rem;
+      letter-spacing: 0.2em;
+      color: var(--gris);
+    }
+
+    /* ── ANIMATIONS ── */
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(20px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    .fade-in { opacity: 1; }
+
+    
+
+    @media (max-width: 576px) {
+      .info-grid { grid-template-columns: 1fr; }
+      .card-body-custom { padding: 1.5rem; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- HERO -->
+  <section class="hero">
+    <p class="hero-label">DDR — HTML / CSS / Bootstrap · 2025–2026</p>
+    <h1 class="hero-school">
+      ESGAE
+      <span>Groupe 11</span>
+    </h1>
+    <div class="hero-divider"></div>
+    <p class="hero-sub">Informations personnelles &amp; parcours académique des membres · Classe L1IG4</p>
+    <div class="hero-badges">
+      <span class="badge-pill">HTML5</span>
+      <span class="badge-pill">CSS3</span>
+      <span class="badge-pill">Bootstrap 5</span>
+      <span class="badge-pill">2025 – 2026</span>
+    </div>
+  </section>
+
+  <!-- MEMBRES -->
+  <section class="section-membres">
+    <div class="container">
+      <div class="section-title">
+        <span class="label">Groupe 11 · L1IG4</span>
+        <h2>Les Membres</h2>
+      </div>
+
+      <div class="row justify-content-center">
+
+        <!-- M1 -->
+        <div class="col-lg-8 fade-in">
+          <div class="membre-card">
+            <div class="card-header-strip">
+              <span class="card-numero">01</span>
+              <div class="card-role">
+                Membre
+                <strong>★ Chef de Groupe</strong>
+              </div>
+            </div>
+            <div class="card-body-custom">
+              <h3 class="membre-nom">Mboussa Elisia Anne Stévanie</h3>
+              <p class="membre-tag">M1 · Chef de groupe</p>
+              <div class="info-grid">
+                <div class="info-item">
+                  <label>Date de naissance</label>
+                  <p>25 / 06 / 2007</p>
+                </div>
+                <div class="info-item">
+                  <label>Lieu de naissance</label>
+                  <p>Brazzaville, Congo</p>
+                </div>
+                <div class="info-item">
+                  <label>Nationalité</label>
+                  <p>Congolaise</p>
+                </div>
+                <div class="info-item">
+                  <label>Adresse</label>
+                  <p>130 rue Paul Tsonde, Mpila Ouenzé</p>
+                </div>
+                <div class="info-item" style="grid-column: span 2">
+                  <label>Email</label>
+                  <a href="mailto:vaniemboussa@gmail.com">vaniemboussa@gmail.com</a>
+                </div>
+              </div>
+              <hr class="divider-or"/>
+              <p class="parcours-title">Parcours académique</p>
+              <div class="timeline">
+                <div class="timeline-item">
+                  <span class="timeline-level">École primaire</span>
+                  <p class="timeline-name">Anne Marie Javouhey</p>
+                </div>
+                <div class="timeline-item">
+                  <span class="timeline-level">Collège</span>
+                  <p class="timeline-name">Victor Hugo</p>
+                  <span class="timeline-year">2018 – 2022</span>
+                </div>
+                <div class="timeline-item">
+                  <span class="timeline-level">Lycée</span>
+                  <p class="timeline-name">Victor Hugo · Bac D</p>
+                  <span class="timeline-year">2025</span>
+                </div>
+                <div class="timeline-item">
+                  <span class="timeline-level">Université</span>
+                  <p class="timeline-name">ESGAE — Programmation</p>
+                  <span class="timeline-year">2025 – 2026</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- M2 -->
+        <div class="col-lg-8 fade-in">
+          <div class="membre-card">
+            <div class="card-header-strip">
+              <span class="card-numero">02</span>
+              <div class="card-role">Membre</div>
+            </div>
+            <div class="card-body-custom">
+              <h3 class="membre-nom">Oditeli Odaint Noëlle Divine</h3>
+              <p class="membre-tag">M2 · Membre</p>
+              <div class="info-grid">
+                <div class="info-item">
+                  <label>Date de naissance</label>
+                  <p>20 / 04 / 2006</p>
+                </div>
+                <div class="info-item">
+                  <label>Lieu de naissance</label>
+                  <p>Brazzaville, Congo</p>
+                </div>
+                <div class="info-item">
+                  <label>Nationalité</label>
+                  <p>Congolaise</p>
+                </div>
+                <div class="info-item">
+                  <label>Adresse</label>
+                  <p>14, Rue Mpassa, Massengo</p>
+                </div>
+                <div class="info-item" style="grid-column: span 2">
+                  <label>Email</label>
+                  <a href="mailto:divineodaint@gmail.com">divineodaint@gmail.com</a>
+                </div>
+              </div>
+              <hr class="divider-or"/>
+              <p class="parcours-title">Parcours académique</p>
+              <div class="timeline">
+                <div class="timeline-item">
+                  <span class="timeline-level">École primaire</span>
+                  <p class="timeline-name">Emmanuel</p>
+                  <span class="timeline-year">2018</span>
+                </div>
+                <div class="timeline-item">
+                  <span class="timeline-level">Collège</span>
+                  <p class="timeline-name">Jeanne d'Arc</p>
+                  <span class="timeline-year">2022</span>
+                </div>
+                <div class="timeline-item">
+                  <span class="timeline-level">Lycée</span>
+                  <p class="timeline-name">Jeanne d'Arc · Bac D</p>
+                  <span class="timeline-year">2025</span>
+                </div>
+                <div class="timeline-item">
+                  <span class="timeline-level">Université</span>
+                  <p class="timeline-name">ESGAE — Programmation</p>
+                  <span class="timeline-year">2025 – 2026</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- M3 -->
+        <div class="col-lg-8 fade-in">
+          <div class="membre-card">
+            <div class="card-header-strip">
+              <span class="card-numero">03</span>
+              <div class="card-role">Membre</div>
+            </div>
+            <div class="card-body-custom">
+              <h3 class="membre-nom">Bienvenue Tchississa Verlaine</h3>
+              <p class="membre-tag">M3 · Membre</p>
+              <div class="info-grid">
+                <div class="info-item">
+                  <label>Date de naissance</label>
+                  <p>07 / 07 / 2006</p>
+                </div>
+                <div class="info-item">
+                  <label>Lieu de naissance</label>
+                  <p>Brazzaville, Congo</p>
+                </div>
+                <div class="info-item">
+                  <label>Nationalité</label>
+                  <p>Congolaise</p>
+                </div>
+                <div class="info-item">
+                  <label>Adresse</label>
+                  <p>13 rue Itoumbi, Ouenzé</p>
+                </div>
+                <div class="info-item" style="grid-column: span 2">
+                  <label>Email</label>
+                  <a href="mailto:bienvenuetchississa@gmail.com">bienvenuetchississa@gmail.com</a>
+                </div>
+              </div>
+              <hr class="divider-or"/>
+              <p class="parcours-title">Parcours académique</p>
+              <div class="timeline">
+                <div class="timeline-item">
+                  <span class="timeline-level">École primaire</span>
+                  <p class="timeline-name">Shekinah la Berceuse</p>
+                  <span class="timeline-year">2018</span>
+                </div>
+                <div class="timeline-item">
+                  <span class="timeline-level">Collège</span>
+                  <p class="timeline-name">Thalès de Milet 4</p>
+                  <span class="timeline-year">2022</span>
+                </div>
+                <div class="timeline-item">
+                  <span class="timeline-level">Lycée</span>
+                  <p class="timeline-name">Le Clermontois · Bac D</p>
+                  <span class="timeline-year">2026</span>
+                </div>
+                <div class="timeline-item">
+                  <span class="timeline-level">Université</span>
+                  <p class="timeline-name">ESGAE — Programmation</p>
+                  <span class="timeline-year">2025 – 2026</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="container">
+      <p class="f-title">ESGAE · Groupe 11</p>
+      <p>DDR — HTML / CSS / BOOTSTRAP · CLASSE L1IG4 · ANNÉE 2025–2026</p>
+    </div>
+  </footer>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.2/js/bootstrap.bundle.min.js"></script>
+  
+</body>
+</html>
